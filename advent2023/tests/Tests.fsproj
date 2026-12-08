@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Day11Tests.fs" />
+    <Compile Include="Day12Tests.fs" />
+    <Compile Include="Day13Tests.fs" />
+    <Compile Include="Day09Tests.fs" />
+    <Compile Include="Day05Tests.fs" />
+    <Compile Include="Day10Tests.fs" />
+    <Compile Include="Day25Tests.fs" />
+    <Compile Include="Day14Tests.fs" />
+    <Compile Include="Day15Tests.fs" />
+    <Compile Include="Day18Tests.fs" />
+    <Compile Include="Day19Tests.fs" />
+    <Compile Include="Day22Tests.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\advent2023.fsproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Expecto" Version="10.2.3" />
+  </ItemGroup>
+
+</Project>

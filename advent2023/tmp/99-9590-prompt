@@ -1,0 +1,132 @@
+<Context>
+You receive a selection in neovim that you need to replace with new code.
+The selection's contents may contain notes, incorporate the notes every time if there are some.
+consider the context of the selection and what you are suppose to be implementing
+<SELECTION_LOCATION>
+range(point(51,1),point(57,45))
+</SELECTION_LOCATION>
+<SELECTION_CONTENT>
+        let defaultTarget =
+            let m = Regex.Match(s, @",(\w+)\}$")
+
+            if m.Success then
+                m.Groups.[1].Value
+            else
+                failwith "must have default"
+</SELECTION_CONTENT>
+<SURROUNDING_CONTEXT>
+module Advent2023.Day19
+
+open System
+open System.Text.RegularExpressions
+
+type Part = { x: int; m: int; a: int; s: int }
+
+module Part =
+    let getCategory part (c: char) =
+        match c with
+        | 'a' -> part.a
+        | 's' -> part.s
+        | 'm' -> part.m
+        | 'x' -> part.x
+        | _ -> failwith "not defined"
+
+    let OfString (s: string) =
+        let m = Regex.Matches(s, @"\d+")
+
+        if m.Count > 0 then
+            match [ for x in m -> int x.Value ] with
+            | [ x; m; a; s ] -> { x = x; m = m; a = a; s = s }
+            | _ -> failwith "must match"
+        else
+            failwith "must match"
+
+    let score part = part.a + part.m + part.s + part.x
+
+type Workflow = {
+    name: string ;
+    conditions: (string * string * int * string) list;
+    defaultTarget: string;
+}
+
+
+module Workflow =
+    let OfString (s: string) : Workflow =
+        let name: string = s.Split '{' |> Array.head
+
+        let conditions =
+            let m = Regex.Matches(s, @"(\w)([><])(\d+):(\w+)")
+
+            if m.Count > 0 then
+                [
+                    for x in m -> 
+                        x.Groups.[1].Value, x.Groups.[2].Value, int x.Groups.[3].Value, x.Groups[4].Value
+                ]
+            else
+                failwith "must match"
+
+        let defaultTarget =
+            let m = Regex.Match(s, @",(\w+)\}$")
+
+            if m.Success then
+                m.Groups.[1].Value
+            else
+                failwith "must have default"
+
+         {name=name; conditions=conditions; defaultTarget = defaultTarget}
+
+
+let parse (input: string) =
+    let lines = Input.lines input |> List.ofArray
+    let a, b = List.partition (fun s -> s = "") lines
+
+    let workflows =
+        List.map Workflow.fString a
+        |> List.map (fun (name, conditions, target) -> 
+            name, (name, conditions, target))
+        |> Map.ofList
+
+    let parts = List.map Part.OfString b
+    workflows, parts
+
+
+let evalPart workflows part = 
+    let start = Map.find "in" workflows 
+    match start with 
+    | (name, conditions )
+
+let solve1 (input: string) : int =
+    let workflows, parts = parse input
+    parts
+
+
+let solve2 (input: string) : int =
+    let _ = Input.lines input
+    0
+</SURROUNDING_CONTEXT>
+
+</Context>
+<Prompt>
+Fix the error at this line
+</Prompt>
+
+<Location><File>/home/joseph/Projects/advent_of_code/advent2023/src/Day19.fs</File><Function>range(point(51,1),point(57,45))</Function></Location>
+<FunctionText>        let defaultTarget =
+            let m = Regex.Match(s, @",(\w+)\}$")
+
+            if m.Success then
+                m.Groups.[1].Value
+            else
+                failwith "must have default"</FunctionText>
+<TEMP_FILE>./tmp/99-9590</TEMP_FILE>
+<MustObey>
+NEVER alter any file other than TEMP_FILE.
+never provide the requested changes as conversational output. Return only the code.
+ONLY provide requested changes by writing the change to TEMP_FILE
+
+never attempt to read TEMP_FILE.
+It is purely for output.
+Previous contents, which may not exist, can be written over without worry
+After writing TEMP_FILE once you should be done.  Be done and end the session.
+
+</MustObey>

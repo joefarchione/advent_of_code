@@ -1,0 +1,8 @@
+[*.fs]
+indent_size = 4
+max_line_length = 120
+end_of_line = crlf
+fsharp_space_before_colon = false
+fsharp_space_after_comma = true
+fsharp_max_record_width = 100
+fsharp_multiline_bracket_style = stroustrup

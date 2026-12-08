@@ -1,0 +1,7 @@
+        let defaultTarget =
+            let m = Regex.Match(s, @"[,{](\w+)\}$")
+
+            if m.Success then
+                m.Groups.[1].Value
+            else
+                failwith "must have default"

@@ -1,0 +1,30 @@
+module Day25Tests
+
+open Advent2023
+open Expecto
+
+let day25Tests =
+
+    let example =
+        [
+        ]
+        |> String.concat "\n"
+
+    testList "Day 25" [
+        test "Part 1: Example" {
+            let actual = Day25.solve1 example
+            Expect.equal actual 0 ""
+        }
+        test "Part 1: Solution" {
+            let actual = Day25.solve1 (Input.get 2023 25)
+            Expect.equal actual 0 ""
+        }
+        test "Part 2: Example" {
+            let actual = Day25.solve2 example
+            Expect.equal actual 0 ""
+        }
+        test "Part 2: Solution" {
+            let actual = Day25.solve2 (Input.get 2023 25)
+            Expect.equal actual 0 ""
+        }
+    ]
