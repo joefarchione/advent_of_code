@@ -18,4 +18,5 @@ let main _argv =
     solve 6 Day06.solve1 Day06.solve2
     solve 7 Day07.solve1 Day07.solve2
     solve 8 Day08.solve1 Day08.solve2
+    solve 9 Day09.solve1 Day09.solve2
     0

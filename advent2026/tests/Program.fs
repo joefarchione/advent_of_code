@@ -12,5 +12,6 @@ let main args =
             Day06Tests.day06Tests
             Day07Tests.day07Tests
             Day08Tests.day08Tests
+            Day09Tests.day09Tests
         ]
     runTestsWithCLIArgs [] args allTests
